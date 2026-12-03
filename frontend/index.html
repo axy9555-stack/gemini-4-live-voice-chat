@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gemini 4 Live 语音聊天</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="app">
+  <header class="header">
+    <h1>Gemini 4 Live 语音聊天</h1>
+    <p class="subtitle">实时语音对话 · 同声传译 · Key 只在服务端，浏览器凭一次性令牌通话</p>
+    <span id="health" class="health health-checking">正在检查服务端…</span>
+  </header>
+
+  <section class="modes" role="tablist" aria-label="模式">
+    <button id="tab-chat" class="mode-tab active" role="tab" aria-selected="true">语音对话</button>
+    <button id="tab-translate" class="mode-tab" role="tab" aria-selected="false">同声传译</button>
+  </section>
+
+  <section class="settings">
+    <label>音色
+      <select id="voice">
+        <option value="Puck">Puck</option>
+        <option value="Charon">Charon</option>
+        <option value="Kore">Kore</option>
+        <option value="Fenrir">Fenrir</option>
+        <option value="Aoede">Aoede</option>
+        <option value="Fola">Fola</option>
+      </select>
+    </label>
+    <label id="lang-field" class="hidden">目标语言
+      <select id="target-lang">
+        <option value="en">English</option>
+        <option value="zh-CN">中文</option>
+        <option value="ja">日本語</option>
+        <option value="ko">한국어</option>
+        <option value="es">Español</option>
+        <option value="fr">Français</option>
+        <option value="de">Deutsch</option>
+      </select>
+    </label>
+    <label id="persona-field">人设 / 系统提示
+      <input id="system-instruction" type="text" maxlength="500"
+        placeholder="例如：你是一位耐心的英语口语教练">
+    </label>
+  </section>
+
+  <section class="call">
+    <button id="call-btn" class="call-btn">开始通话</button>
+    <div class="call-meta">
+      <span id="timer">00:00</span>
+      <span id="call-state">未连接</span>
+    </div>
+    <canvas id="wave" width="640" height="64" aria-label="音量波形"></canvas>
+    <p class="hint">纯音频会话上限 15 分钟，到时请重新点「开始通话」。说话可随时打断 AI。</p>
+  </section>
+
+  <section class="topics">
+    <span>快捷话题：</span>
+    <button data-topic="你好，请用中文自我介绍一下。">自我介绍</button>
+    <button data-topic="今天天气怎么样？适合出门吗？">聊天气</button>
+    <button data-topic="给我讲一个一分钟的睡前小故事。">讲故事</button>
+    <button data-topic="帮我练习英语口语，先问我一个简单的问题。">练口语</button>
+  </section>
+
+  <section id="transcript" class="transcript" aria-live="polite"></section>
+
+  <section class="composer">
+    <input id="text-input" type="text" maxlength="1000" placeholder="打字发送（未通话时走服务端文字模型）" autocomplete="off">
+    <button id="send-btn">发送</button>
+    <button id="export-btn" title="导出对话记录">导出记录</button>
+    <button id="clear-btn" title="清空对话记录">清空</button>
+  </section>
+
+  <footer class="footer">
+    <p>模型：语音对话 gemini-4-live · 翻译 gemini-4-live-translate。设置只保存在本机浏览器。</p>
+    <p>安全：API Key 只在服务端环境变量 GEMINI_API_KEY 里，绝不进前端、不进仓库。</p>
+  </footer>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
